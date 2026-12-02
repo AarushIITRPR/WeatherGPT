@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="WeatherGPT is a proposed weather assistant for farmers. Explore how a question about spraying, irrigation or harvesting becomes a clear, weather-informed decision.">
+  <title>WeatherGPT — Weather advice for real farm work</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/outfit.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="bubbles.css?v=5">
+  <link rel="stylesheet" href="irrigation.css?v=7">
+  <script src="assets/three.min.js" defer></script>
+  <script src="experience.js?v=7" defer></script>
+  <script src="scenes.js?v=5" defer></script>
+  <script src="bubbles.js?v=5" defer></script>
+  <script src="irrigation.js?v=7" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#main" aria-label="WeatherGPT home"><img src="assets/mark.svg" alt="" width="34" height="34">WeatherGPT<span class="brand-period">.</span></a>
+  <nav aria-label="Main navigation"><a href="#demo">See it work</a><a href="#impact">Why it matters</a><a href="#technology">How we’ll build it</a></nav>
+  <button class="motion-control" id="motion-control" type="button" aria-pressed="false"><span aria-hidden="true" class="pause-icon"></span><span id="motion-label">Pause motion</span></button>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Weather advice.<br><span>For real<br> farm work.</span></h1>
+      <p class="hero-description">Know when to spray, irrigate or harvest. WeatherGPT turns local forecasts into clear explanations for the work you have planned.</p>
+      <a class="button primary" href="#demo">See a farmer’s question <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="weather-experience" aria-label="Explore an illustrative spraying forecast">
+      <div class="weather-question"><span class="question-glyph" aria-hidden="true">?</span><p>“Can I spray tomorrow?”</p></div>
+      <div class="weather-orbit" id="weather-orbit">
+        <div class="weather-backdrop" aria-hidden="true"></div>
+        <div id="weather-scene" class="weather-scene" aria-hidden="true"></div>
+        <div class="weather-fallback" id="weather-fallback" aria-hidden="true"><span>Rain<br>2–5 pm</span></div>
+        <div class="weather-caption"><p id="weather-time">Afternoon · 2–5 pm</p><h2 id="weather-condition">Rain changes<br>the plan.</h2></div>
+      </div>
+      <div class="period-selector" role="group" aria-label="Choose a time in the sample forecast">
+        <button type="button" data-period="0" aria-pressed="false">Morning</button><button type="button" data-period="1" class="selected" aria-pressed="true">Afternoon</button><button type="button" data-period="2" aria-pressed="false">Evening</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem" id="why" aria-labelledby="problem-title">
+    <p class="section-index">The problem</p>
+    <h2 id="problem-title">A forecast gives you numbers.<br> <span>A farmer still needs a plan.</span></h2>
+    <p>Rain, wind and temperature affect everyday farm work. Interpreting them takes time, and technical forecasts can be difficult to use. WeatherGPT connects those conditions to a farmer’s crop, location and question.</p>
+  </section>
+
+  <section class="irrigation-story" id="demo" aria-labelledby="demo-title" data-scene="0">
+    <h2 class="visually-hidden" id="demo-title">Plan irrigation. Ask, check and decide.</h2>
+    <div class="conversation-experience irrigation-frame">
+      <div class="irrigation-topline"><span class="irrigation-wordmark">WeatherGPT<span>.</span></span><span class="irrigation-topic">Plan irrigation</span></div>
+      <div class="irrigation-layout">
+        <article class="demo-panel irrigation-copy" id="demo-panel" aria-labelledby="demo-stage-title" aria-live="polite" aria-atomic="true">
+          <p class="speaker" id="demo-speaker">The farmer asks</p>
+          <h3 id="demo-stage-title">“Should I irrigate my field tomorrow?”</h3>
+          <p class="demo-explanation" id="demo-explanation">The app considers the farm’s location, crop and planned irrigation. It asks about soil moisture when that information is needed.</p>
+          <div class="forecast-evidence" id="forecast-evidence" hidden></div>
+          <p class="answer-condition" id="answer-condition" hidden></p>
+          <div class="answer-tools" id="answer-tools" hidden><button class="text-button" type="button" id="language-toggle" lang="hi">हिन्दी में पढ़ें</button><button class="text-button" type="button" id="listen-answer">Listen to reply</button></div>
+          <p class="speech-status" id="speech-status" role="status"></p>
+        </article>
+        <div class="irrigation-visual">
+          <div class="irrigation-art" id="irrigation-art" role="img" aria-label="A wheat crop moves gently in the wind.">
+            <div class="irrigation-fallback" aria-hidden="true">
+              <div class="irrigation-still still-ask"><img src="assets/irrigation/ask-crop.png" alt=""></div>
+              <div class="irrigation-still still-check"><img src="assets/irrigation/chamber-reference.png" alt=""></div>
+              <div class="irrigation-still still-decide"><img src="assets/irrigation/decide-farmer.png" alt=""></div>
+            </div>
+          </div>
+          <div class="soil-choice" id="soil-choice" hidden>
+            <span id="soil-caption">If irrigation is needed</span>
+            <div role="group" aria-label="Explore the soil check"><button type="button" data-soil="needs-water" aria-pressed="true">Needs water</button><button type="button" data-soil="moist" aria-pressed="false">Already moist</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="irrigation-navigation">
+        <div class="conversation-steps" role="group" aria-label="Explore the three stages of planning irrigation"><button type="button" data-step="0" aria-current="step">Ask</button><span aria-hidden="true"></span><button type="button" data-step="1">Check</button><span aria-hidden="true"></span><button type="button" data-step="2">Decide</button></div>
+        <button class="irrigation-next" id="demo-next" type="button"><span>See the forecast</span><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section" id="impact" aria-labelledby="impact-title">
+    <div class="impact-heading"><p class="section-index">Why it matters</p><h2 id="impact-title">Better information.<br>More considered<br>farm decisions.</h2></div>
+    <div class="impact-outcomes">
+      <article><span aria-hidden="true" class="outcome-symbol water-symbol"></span><div><h3>Use resources thoughtfully.</h3><p>Check likely rainfall before committing water, labour or farm inputs.</p></div></article>
+      <article><span aria-hidden="true" class="outcome-symbol voice-symbol"></span><div><h3>Make forecasts easier to access.</h3><p>Offer plain-language explanations in English and Hindi, with optional spoken replies.</p></div></article>
+      <article><span aria-hidden="true" class="outcome-symbol time-symbol"></span><div><h3>Make uncertainty visible.</h3><p>Show the source, update time and conditions behind a suggestion so farmers can reassess it.</p></div></article>
+    </div>
+  </section>
+
+  <section class="technology-section" id="technology" aria-labelledby="technology-title">
+    <div class="technology-heading"><p class="section-index">The build plan</p><h2 id="technology-title">Inside WeatherGPT.<br>One layer at a time.</h2><p>Follow the journey from a farmer’s question to a grounded reply.</p></div>
+    <div class="technology-experience bubble-experience" id="technology-experience">
+      <div class="tech-topline"><span class="tech-wordmark">WeatherGPT<span class="tech-period">.</span></span><span>Technology</span></div>
+      <p id="bubble-help" class="visually-hidden">Hover or focus a logo to see its name. Drag a bubble and release it to let it float back. Click or press Enter to hold it; Escape releases it.</p>
+      <div class="tech-viewport">
+        <div class="tech-canvas" id="tech-scene" aria-hidden="true"></div>
+        <div class="tech-track" id="tech-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Seven technology layers. Use left and right arrow keys or the Previous and Next buttons.">
+        <article class="tech-slide" id="layer-interface" aria-label="1 of 7: Interface">
+          <div class="tech-copy"><h3>React interface<span class="tech-period">.</span><br>Typed API data<span class="tech-period">.</span></h3><p>React renders chat, forecasts and farm profiles. TypeScript checks the data structures shared by forms, components and API responses.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Interface technologies"><button class="tech-bubble logo-react" type="button" aria-label="React" aria-describedby="bubble-help" aria-pressed="false" data-logo="react">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/react.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-0-0" aria-hidden="true">React</span>
+              </button><button class="tech-bubble logo-typescript" type="button" aria-label="TypeScript" aria-describedby="bubble-help" aria-pressed="false" data-logo="typescript">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/typescript.png" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-0-1" aria-hidden="true">TypeScript</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-api" aria-label="2 of 7: Application API">
+          <div class="tech-copy"><h3>Python services<span class="tech-period">.</span><br>FastAPI endpoints<span class="tech-period">.</span></h3><p>FastAPI validates crop, location and question inputs. Python coordinates forecast retrieval, rule checks and requests to the language model.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Application API technologies"><button class="tech-bubble logo-python" type="button" aria-label="Python" aria-describedby="bubble-help" aria-pressed="false" data-logo="python">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/python.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-1-0" aria-hidden="true">Python</span>
+              </button><button class="tech-bubble logo-fastapi" type="button" aria-label="FastAPI" aria-describedby="bubble-help" aria-pressed="false" data-logo="fastapi">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/fastapi.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-1-1" aria-hidden="true">FastAPI</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-weather" aria-label="3 of 7: Weather data">
+          <div class="tech-copy"><h3>Forecasts and<br>official advisories<span class="tech-period">.</span></h3><p>Open-Meteo supplies hourly rain, wind and temperature forecasts. IMD advisories add regional context where access is available.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Weather data technologies"><button class="tech-bubble logo-open-meteo" type="button" aria-label="Open-Meteo" aria-describedby="bubble-help" aria-pressed="false" data-logo="open-meteo">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/open-meteo.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-2-0" aria-hidden="true">Open-Meteo</span>
+              </button><button class="tech-bubble logo-imd" type="button" aria-label="IMD" aria-describedby="bubble-help" aria-pressed="false" data-logo="imd">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/imd.webp" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-2-1" aria-hidden="true">IMD</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-guidance" aria-label="4 of 7: Guidance and explanation">
+          <div class="tech-copy"><h3>Rules assess<span class="tech-period">.</span><br>The model explains<span class="tech-period">.</span></h3><p>Python applies reviewed weather rules. A hosted LLM turns those findings into an explanation tied to forecast and advisory sources.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Guidance and explanation technologies"><button class="tech-bubble logo-python" type="button" aria-label="Python" aria-describedby="bubble-help" aria-pressed="false" data-logo="python">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/python.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-3-0" aria-hidden="true">Python</span>
+              </button><button class="tech-bubble logo-llm" type="button" aria-label="Hosted LLM" aria-describedby="bubble-help" aria-pressed="false" data-logo="llm">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/llm.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-3-1" aria-hidden="true">Hosted LLM</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-voice" aria-label="5 of 7: Language and voice">
+          <div class="tech-copy"><h3>Two languages<span class="tech-period">.</span><br>Browser speech<span class="tech-period">.</span></h3><p>Reviewed English and Hindi responses support language switching. The Web Speech API reads replies aloud using compatible device voices.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Language and voice technologies"><button class="tech-bubble logo-languages" type="button" aria-label="English / हिन्दी" aria-describedby="bubble-help" aria-pressed="false" data-logo="languages">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/languages.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-4-0" aria-hidden="true">English / हिन्दी</span>
+              </button><button class="tech-bubble logo-speech" type="button" aria-label="Web Speech API" aria-describedby="bubble-help" aria-pressed="false" data-logo="speech">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/speech.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-4-1" aria-hidden="true">Web Speech API</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-records" aria-label="6 of 7: Farm records">
+          <div class="tech-copy"><h3>PostgreSQL storage<span class="tech-period">.</span><br>SQLAlchemy access<span class="tech-period">.</span></h3><p>PostgreSQL stores farm profiles and question history. SQLAlchemy maps Python models to database tables and handles record queries.</p></div>
+          <div class="bubble-stage" data-count="2" role="group" aria-label="Farm records technologies"><button class="tech-bubble logo-postgresql" type="button" aria-label="PostgreSQL" aria-describedby="bubble-help" aria-pressed="false" data-logo="postgresql">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/postgresql.png" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-5-0" aria-hidden="true">PostgreSQL</span>
+              </button><button class="tech-bubble logo-sqlalchemy" type="button" aria-label="SQLAlchemy" aria-describedby="bubble-help" aria-pressed="false" data-logo="sqlalchemy">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/sqlalchemy.png" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-5-1" aria-hidden="true">SQLAlchemy</span>
+              </button></div>
+        </article>
+        <article class="tech-slide" id="layer-delivery" aria-label="7 of 7: Testing and delivery">
+          <div class="tech-copy"><h3>Test the logic<span class="tech-period">.</span><br>Package the app<span class="tech-period">.</span></h3><p>Pytest checks advisory rules. Playwright tests the farmer’s browser journey. Docker packages the application for a consistent deployment environment.</p></div>
+          <div class="bubble-stage" data-count="3" role="group" aria-label="Testing and delivery technologies"><button class="tech-bubble logo-pytest" type="button" aria-label="Pytest" aria-describedby="bubble-help" aria-pressed="false" data-logo="pytest">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/pytest.png" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-6-0" aria-hidden="true">Pytest</span>
+              </button><button class="tech-bubble logo-playwright" type="button" aria-label="Playwright" aria-describedby="bubble-help" aria-pressed="false" data-logo="playwright">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/playwright.svg" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-6-1" aria-hidden="true">Playwright</span>
+              </button><button class="tech-bubble logo-docker" type="button" aria-label="Docker" aria-describedby="bubble-help" aria-pressed="false" data-logo="docker">
+                <span class="bubble-face" aria-hidden="true"><img src="assets/technology/docker.png" alt="" draggable="false"></span>
+                <span class="bubble-name" id="logo-name-6-2" aria-hidden="true">Docker</span>
+              </button></div>
+        </article>
+        </div>
+      </div>
+      <div class="tech-navigation">
+        <span id="layer-count" aria-live="polite">01 / 07</span>
+        <div class="tech-progress" role="group" aria-label="Jump to a technology layer"><button type="button" data-layer="0" aria-label="Layer 1: Interface" aria-current="step">1</button><button type="button" data-layer="1" aria-label="Layer 2: Application API">2</button><button type="button" data-layer="2" aria-label="Layer 3: Weather data">3</button><button type="button" data-layer="3" aria-label="Layer 4: Guidance and explanation">4</button><button type="button" data-layer="4" aria-label="Layer 5: Language and voice">5</button><button type="button" data-layer="5" aria-label="Layer 6: Farm records">6</button><button type="button" data-layer="6" aria-label="Layer 7: Testing and delivery">7</button></div>
+        <div class="chapter-arrows"><button id="tech-prev" type="button" class="round-arrow" aria-label="Previous technology layer" disabled><span aria-hidden="true">←</span></button><button id="tech-next" type="button" class="round-arrow" aria-label="Next technology layer"><span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<noscript><p class="noscript-note">JavaScript is off. All seven technology chapters remain available by scrolling sideways. The live guided example and 3D illustrations require JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules
+.deps
+.venv
+.env
+.tmp
+.npm-cache
+data
+tests
+dist
+*.log

@@ -1,0 +1,46 @@
+{
+  "typescript.png": {
+    "source": "https://www.typescriptlang.org/icons/icon-512x512.png",
+    "bytes": 10681
+  },
+  "fastapi.svg": {
+    "source": "https://fastapi.tiangolo.com/img/icon-white.svg",
+    "bytes": 1363
+  },
+  "imd.webp": {
+    "source": "https://mausam.imd.gov.in/responsive/img/logo/imd_logo_a.webp",
+    "bytes": 22820
+  },
+  "postgresql.png": {
+    "source": "https://www.postgresql.org/media/img/about/press/elephant.png",
+    "bytes": 50279
+  },
+  "sqlalchemy.png": {
+    "source": "https://www.sqlalchemy.org/img/sqla_logo.png",
+    "bytes": 3129
+  },
+  "pytest.png": {
+    "source": "https://docs.pytest.org/en/stable/_static/pytest1.png",
+    "bytes": 38310
+  },
+  "docker.png": {
+    "source": "https://www.docker.com/app/uploads/2024/02/cropped-docker-logo-favicon-192x192.png",
+    "bytes": 3077
+  },
+  "python.svg": {
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg",
+    "bytes": 2300
+  },
+  "playwright.svg": {
+    "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg",
+    "bytes": 3760
+  },
+  "react.svg": {
+    "source": "https://react.dev/",
+    "note": "Unmodified icon geometry extracted from official site SVG."
+  },
+  "open-meteo.svg": {
+    "source": "https://open-meteo.com/",
+    "note": "Unmodified icon geometry extracted from official site SVG."
+  }
+}

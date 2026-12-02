@@ -1,0 +1,32 @@
+# Publish only the application, showcase and final report.
+/*
+!/.gitignore
+!/README.md
+!/weathergpt-app/
+!/outputs/
+/outputs/*
+!/outputs/weathergpt-site/
+!/outputs/weathergpt-report/
+
+# Runtime state, credentials, dependencies and development captures.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pyc
+__pycache__/
+node_modules/
+.deps/
+.venv/
+.tmp/
+.tools/
+.npm-cache/
+.pytest_cache/
+/weathergpt-app/reports/
+/weathergpt-app/data/*
+!/weathergpt-app/data/.gitkeep

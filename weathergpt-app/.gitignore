@@ -1,0 +1,14 @@
+.env
+.deps/
+.venv/
+.tmp/
+node_modules/
+.npm-cache/
+dist/
+data/*
+!data/.gitkeep
+__pycache__/
+.pytest_cache/
+*.log
+
+.tools/
