@@ -18,101 +18,58 @@ The intended impact is more informed irrigation planning: reducing avoidable wat
 
 ### 1. Get the project
 
-Install **Git, Python and Node.js with npm**. You also need an internet connection for forecasts, literature retrieval and hosted model requests. Clone the repository and enter the application folder:
+Install **Git, Python and Node.js with npm**, then clone the project. Internet access is required for weather and AI features.
 
 ```powershell
 git clone https://github.com/AarushIITRPR/WeatherGPT.git
-cd WeatherGPT
-cd weathergpt-app
+cd WeatherGPT/weathergpt-app
 ```
-
-Alternatively, download and extract the repository ZIP from GitHub, then open a terminal in its `weathergpt-app` folder.
 
 ### 2. Start WeatherGPT
 
-On Windows, run:
+On Windows, run the setup script to install dependencies, build the frontend and start the server:
 
 ```powershell
 .\start.ps1
 ```
 
-The script installs dependencies and builds the frontend when needed, then starts the backend. Keep the terminal open and visit **http://127.0.0.1:8780/** in a desktop browser.
-
-If you prefer manual setup, run these commands from `weathergpt-app` using your Python environment:
-
-```powershell
-python -m pip install -r requirements.txt
-npm install
-npm run build
-python run.py
-```
-
-After the initial setup, `python run.py` starts the app again. A fresh installation creates a demonstration farm profile; replace its details before analysing your own scenario.
+Keep the terminal open and visit **http://127.0.0.1:8780/**. For later sessions, run `python run.py`. See the [application README](weathergpt-app/README.md) for manual setup.
 
 ### 3. Create and connect your Groq API key
 
-**You need your own Groq key for AI literature research and speech-to-text.** No key is included in this repository. The live weather connection does not require you to enter a weather API key.
+Sign in at [Groq API Keys](https://console.groq.com/keys), select **Create API Key**, then paste it into WeatherGPT's **Settings → Groq API key → Connect and verify**.
 
-1. Sign in or create an account at the [Groq Console](https://console.groq.com/).
-2. Open [API Keys](https://console.groq.com/keys), select **Create API Key**, and give it a recognisable name such as `WeatherGPT`.
-3. Copy the key and open **Settings** in your local WeatherGPT app.
-4. Paste it into **Groq API key** and click **Connect and verify**. Wait for a successful connection result; saving a key alone does not establish that the provider accepted it.
-
-The configured research model is `openai/gpt-oss-120b`. Dictation uses `whisper-large-v3` through Groq with the **same key**. On Windows, the app encrypts the saved key for your Windows account and restores it after restarts. A restored key may show **Saved · not verified** until tested in that server session; use **Test saved key** when necessary instead of entering it again.
-
-Keep the key in local Settings, not in source files, screenshots or GitHub issues. For environment-based configuration, copy `.env.example` to `.env`, set `MODEL_PROVIDER=groq` and supply `GROQ_API_KEY` locally. `.env` is excluded from Git. Groq's [quickstart](https://console.groq.com/docs/quickstart) explains key setup, and its [rate-limit documentation](https://console.groq.com/docs/rate-limits) explains usage allowances. A literature analysis can make several model requests, so one farmer question is not necessarily one API call.
+The same key enables GPT-OSS-120B research and Whisper dictation. Windows encrypts and restores it after restarts. Keep it private; weather needs no key. Each analysis may use several requests within your [Groq usage limits](https://console.groq.com/docs/rate-limits).
 
 ### 4. Set up the field
 
-Open **Field → Edit farm**. Enter the farm name, district and state, latitude and longitude, crop, growth stage, area in hectares, and irrigation method. Click **Save farm profile**.
-
-Check the coordinates carefully: the forecast uses latitude and longitude, not just the district label. The prototype supports wheat, maize and cotton scenarios. The expandable **Soil & water parameters** section contains the calculation assumptions and pump flow; check these when preparing a demonstration. Changing the crop name does not automatically update those values.
+Open **Field → Edit farm**, enter the location, coordinates, crop, stage, area and irrigation method, then **Save farm profile**. Forecasts use the coordinates. Check **Soil & water parameters** and pump flow; changing the crop name does not update these assumptions automatically.
 
 ### 5. Supply simulated soil-moisture readings
 
-In **Field → Soil moisture**, adjust the upper and lower root-zone sliders or choose **Dry**, **Moist** or **Wet**, then click **Save readings**. Values are volumetric water content percentages (% VWC), not a generic wetness score. These controls simulate soil observations only; they do not change the weather.
-
-Use **Reading time & CSV import** if you want to supply a timestamp or import readings using the available template. Keep observations fresh: readings older than 24 hours prevent the app from issuing an irrigation quantity until updated.
+Under **Field → Soil moisture**, adjust both root-zone sliders or choose **Dry**, **Moist** or **Wet**, then **Save readings**. Values are % VWC. **Reading time & CSV import** supports imported observations; readings must be no more than 24 hours old for quantity estimates.
 
 ### 6. Check the live forecast
 
-The **Live weather** panel retrieves Open-Meteo data for the saved coordinates. Review the expected rainfall, hourly chart and retrieval time. Use **Refresh** to request an update.
-
-The application retrieves 48 hourly records and uses the next 24 hours in its irrigation calculation. If the forecast is unavailable or incomplete, analysis pauses instead of substituting invented weather. Check connectivity and retry before proceeding.
+Review rainfall, the hourly chart and retrieval time under **Live weather**. Use **Refresh** if needed. Open-Meteo supplies real forecasts; analysis pauses if weather data are unavailable or incomplete.
 
 ### 7. Add relevant literature if needed
 
-Open **Sources** to inspect the reference library. You can add a public webpage or PDF URL with **Add source**, use **Index source** for references awaiting extraction, and inspect **Read passages** or the original document.
-
-This is optional: the research agent also has document-discovery tools. Adding relevant crop or regional guidance gives you a specific source to inspect. An indexed document means its text is available; it does not by itself establish that every statement applies to the selected field.
+In **Sources**, optionally add a public webpage or PDF using **Add source**. Select **Index source** to extract text and **Read passages** to inspect it. The agent can also discover documents; check that sources apply to your crop and region.
 
 ### 8. Ask an irrigation question
 
-Choose **Ask with these readings** from Field, or open **Ask**. Review the attached field context, select **English** or **Hindi**, and leave **Include literature research** enabled for an AI-assisted analysis.
-
-For example:
-
-> Should I irrigate this field? How much water should I apply, and when?
-
-You can type, select **Dictate question** and allow microphone access, or choose **Upload audio**. Dictation places the recognised text in the question box. **Review and correct it, then click Analyse field**—speech does not submit the question automatically. Audio transcription uses Groq and requires the connected key.
+Open **Ask**, select English or Hindi, and enable **Include literature research**. Type, dictate or upload audio—for example, “Should I irrigate this field, how much, and when?” Review the text and click **Analyse field**. Dictation fills the box without submitting automatically.
 
 ### 9. Review the result and its evidence
 
-Read the decision alongside the **gross application depth (mm)**, **water volume (litres)** and **estimated pump time (hours)**. The volume is for the selected field area, not for one plant. Expand **Water balance & assumptions** to inspect the calculation inputs and reasoning.
-
-The **Research explanation** presents the agent's interpretation, evidence findings and follow-up questions. Inspect the cited passages and research log when reviewing a recommendation. Spoken playback is available when the browser has a suitable voice installed; text remains available otherwise.
-
-If research is unavailable, the app labels that separately from the calculation. Check Settings or the displayed provider error. A rate limit requires waiting for the allowance to reset; re-entering the same key does not reset it. You can also turn off **Include literature research** to examine the calculator without making a research request.
+Check the decision, water depth, whole-field litres and pump time. Expand **Water balance & assumptions** and inspect the **Research explanation** and citations. If research fails, check the displayed error; rate limits require waiting, not re-entering the key.
 
 ### 10. Save, revisit and compare
 
-Completed analyses appear in **Records → Analyses**. Open an entry to revisit the inputs, forecast and result used at that time, or use the result's download control to export its JSON record.
+Reopen results in **Records → Analyses** or download their JSON. Use **Save irrigation plan** to record a date and note; plans do not control a pump. Change moisture readings and repeat to compare results. Stop the server with **Ctrl+C**; saved records remain available.
 
-When an irrigation quantity is available, choose **Save irrigation plan**, enter a planned date/time and note, and save it. Review plans under **Records → Irrigation plans**. Marking a plan complete records its status; it does not operate a pump or alter soil-moisture readings.
-
-For a controlled demonstration, change only the moisture readings, save them, and run another analysis. Compare the results while checking whether the live forecast also changed. To finish, stop the server with **Ctrl+C** in its terminal. Farm data and completed analyses remain in the local database for the next session.
-
-## Prototype scope
+## Project scope
 
 The complete design aims to derive crop requirements from reviewed literature before calculation. In this implementation, literature research supplies evidence-linked explanations, while the calculator still uses the saved farm parameters. Automatically passing validated literature-derived parameters into the calculation remains integration work. Sensors are simulated, and results are not field-validated irrigation prescriptions. The [project report](outputs/weathergpt-report/) describes the envisioned solution and remaining improvements; the [application README](weathergpt-app/README.md) contains further technical details.
 
